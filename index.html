@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUHAMAD AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+.container{max-width:520px;margin:auto}
+header{text-align:center;padding:20px 0}
+.logo{font-size:34px;font-weight:900;color:#d8ae45;letter-spacing:3px}
+.sub{color:#aaa;font-size:13px;margin-top:8px}
+.card{
+ background:#151515;border:1px solid #57451d;
+ border-radius:17px;padding:18px;margin:15px 0;
+}
+h2{font-size:17px;color:#e4bd58}
+label{display:block;color:#d7b75d;margin:15px 0 8px}
+input,textarea,select{
+ width:100%;padding:14px;background:#090909;
+ color:white;border:1px solid #655126;
+ border-radius:10px;font-size:15px;
+}
+textarea{height:105px;resize:vertical}
+button{
+ width:100%;padding:15px;border:0;border-radius:10px;
+ background:linear-gradient(120deg,#f2d47c,#ad7c20);
+ color:#17110a;font-weight:bold;font-size:16px;
+ margin-top:15px;
+}
+button:disabled{opacity:.5}
+#status{color:#e5c36a;text-align:center;margin:15px 0}
+#preview{width:100%;border-radius:12px;margin-top:12px;background:#000}
+#download{display:none;text-decoration:none}
+#download button{background:#d7ae4c}
+.small{color:#999;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+ <div class="logo">MUHAMAD AI</div>
+ <div class="sub">Суратро ба видео табдил деҳ</div>
+</header>
+
+<div class="card">
+ <h2>01 — Интихоби акс</h2>
+ <label>Акси шахс</label>
+ <input type="file" id="image" accept="image/*">
+ <img id="photoPreview" style="display:none;width:100%;margin-top:12px;border-radius:12px">
+</div>
+
+<div class="card">
+ <h2>02 — Матни гуфтугӯ</h2>
+ <label>Матне, ки шахс мегӯяд</label>
+ <textarea id="script" placeholder="Салом! Хуш омадед..."></textarea>
+
+ <label>Интихоби забон</label>
+ <select id="language">
+  <option value="tajik">Тоҷикӣ</option>
+  <option value="russian">Русӣ</option>
+ </select>
+
+ <label>Интихоби овоз</label>
+ <select id="voice">
+  <option value="">Овозҳоро бор карда истодааст...</option>
+ </select>
+
+ <label>Давомнокии видео</label>
+ <select id="seconds">
+  <option value="2">2 сония</option>
+  <option value="3">3 сония</option>
+  <option value="4" selected>4 сония</option>
+  <option value="5">5 сония</option>
+  <option value="6">6 сония</option>
+  <option value="8">8 сония</option>
+  <option value="10">10 сония</option>
+ </select>
+
+ <button id="create" onclick="createVideo()">СОХТАНИ ВИДЕО</button>
+ <div id="status">MUHAMAD AI омода аст</div>
+</div>
+
+<div class="card">
+ <h2>03 — Видеои тайёр</h2>
+ <video id="preview" controls playsinline style="display:none"></video>
+ <a id="download" href="#" download="MUHAMAD-AI.mp4">
+  <button>⬇ СКАЧАТЬ ВИДЕО</button>
+ </a>
+ <p class="small">Видеои тайёрро тамошо ва ба телефон нигоҳ дор.</p>
+</div>
+
+</div>
+
+<script>
+const SERVER =
+"https://talking-photo-ai.hakimimuhamad0204.workers.dev";
+
+const imageInput = document.getElementById("image");
+const photoPreview = document.getElementById("photoPreview");
+const voiceSelect = document.getElementById("voice");
+const statusBox = document.getElementById("status");
+const createButton = document.getElementById("create");
+
+imageInput.addEventListener("change",()=>{
+ const file=imageInput.files[0];
+ if(!file)return;
+ photoPreview.src=URL.createObjectURL(file);
+ photoPreview.style.display="block";
+});
+
+async function loadVoices(){
+ try{
+  const response=await fetch(SERVER+"/voices");
+  const data=await response.json();
+
+  if(!response.ok)throw new Error(data.message||data.error||"Овозҳо бор нашуданд");
+
+  voiceSelect.innerHTML="";
+
+  const voices=data.voices||[];
+
+  if(!voices.length){
+   voiceSelect.innerHTML='<option value="">Овоз ёфт нашуд</option>';
+   return;
+  }
+
+  voices.forEach(v=>{
+   const option=document.createElement("option");
+   option.value=v.id;
+   option.textContent=v.name;
+   voiceSelect.appendChild(option);
+  });
+
+ }catch(error){
+  voiceSelect.innerHTML='<option value="">Хатои боркунии овозҳо</option>';
+  statusBox.textContent=error.message;
+ }
+}
+
+async function waitForAudio(audioId,imagePath,seconds){
+ for(let i=0;i<120;i++){
+  await new Promise(resolve=>setTimeout(resolve,5000));
+
+  const response=await fetch(SERVER+"/finish",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    audio_id:audioId,
+    image_path:imagePath,
+    seconds:seconds
+   })
+  });
+
+  const data=await response.json();
+
+  if(!response.ok)throw new Error(data.details||data.error||"Хатои овоз");
+
+  if(data.video_id)return data.video_id;
+
+  if(data.status==="error"||data.status==="canceled"){
+   throw new Error("Сохтани овоз иҷро нашуд");
+  }
+
+  statusBox.textContent="Овоз сохта мешавад...";
+ }
+
+ throw new Error("Вақти интизорӣ ба охир расид");
+}
+
+async function waitForVideo(videoId){
+ for(let i=0;i<180;i++){
+  await new Promise(resolve=>setTimeout(resolve,5000));
+
+  const response=await fetch(
+   SERVER+"/status?id="+encodeURIComponent(videoId)
+  );
+
+  const data=await response.json();
+
+  if(!response.ok)throw new Error(data.error||"Хатои видео");
+
+  if(data.status==="complete"&&data.video_url){
+   return data.video_url;
+  }
+
+  if(data.status==="error"||data.status==="canceled"){
+   throw new Error(data.error||"Видео сохта нашуд");
+  }
+
+  statusBox.textContent="Видео сохта мешавад...";
+ }
+
+ throw new Error("Вақти интизорӣ ба охир расид");
+}
+
+async function createVideo(){
+ const image=imageInput.files[0];
+ const script=document.getElementById("script").value.trim();
+ const voice=voiceSelect.value;
+ const seconds=Number(document.getElementById("seconds").value);
+
+ if(!image){
+  alert("Аввал аксро интихоб кунед");
+  return;
+ }
+
+ if(!script){
+  alert("Матнро нависед");
+  return;
+ }
+
+ if(!voice){
+  alert("Овозро интихоб кунед");
+  return;
+ }
+
+ createButton.disabled=true;
+ document.getElementById("download").style.display="none";
+ document.getElementById("preview").style.display="none";
+
+ try{
+  statusBox.textContent="Акс ба сервер фиристода мешавад...";
+
+  const form=new FormData();
+  form.append("image",image);
+  form.append("text",script);
+  form.append("voice",voice);
+  form.append("seconds",seconds);
+
+  const response=await fetch(SERVER+"/start",{
+   method:"POST",
+   body:form
+  });
+
+  const data=await response.json();
+
+  if(!response.ok)throw new Error(data.details||data.error||"Хатои сервер");
+
+  statusBox.textContent="Овоз сохта мешавад...";
+
+  const videoId=await waitForAudio(
+   data.audio_id,data.image_path,seconds
+  );
+
+  statusBox.textContent="Видео сохта мешавад...";
+
+  const videoUrl=await waitForVideo(videoId);
+
+  const video=document.getElementById("preview");
+  video.src=videoUrl;
+  video.style.display="block";
+
+  const download=document.getElementById("download");
+  download.href=videoUrl;
+  download.style.display="block";
+
+  statusBox.textContent="Видео тайёр шуд!";
+
+ }catch(error){
+  statusBox.textContent="Хато: "+error.message;
+ }finally{
+  createButton.disabled=false;
+ }
+}
+
+loadVoices();
+</script>
+</body>
+</html>
