@@ -4,7 +4,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="MUHAMAD AI"
+        android:label="TAJIK AI"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
 
