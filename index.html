@@ -272,5 +272,191 @@ async function createVideo(){
 
 loadVoices();
 </script>
+ 
+<style>
+#tajikChatButton {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  background: #1769ff;
+  color: white;
+  border: 0;
+  border-radius: 50px;
+  padding: 15px 22px;
+  font-size: 16px;
+  font-weight: bold;
+}
+#tajikChatBox {
+  display: none;
+  position: fixed;
+  right: 12px;
+  bottom: 75px;
+  width: calc(100% - 24px);
+  max-width: 380px;
+  height: 470px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 16px;
+  z-index: 9999;
+  box-shadow: 0 4px 20px #0003;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+#tajikChatHeader {
+  background: #1769ff;
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+#tajikChatMessages {
+  height: 340px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f4f6fa;
+}
+.tajikMessage {
+  padding: 10px 13px;
+  margin: 8px 0;
+  border-radius: 12px;
+  max-width: 85%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tajikUser {
+  background: #dceaff;
+  margin-left: auto;
+}
+.tajikBot {
+  background: white;
+  border: 1px solid #ddd;
+}
+#tajikChatControls {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+}
+#tajikChatInput {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+}
+#tajikChatSend {
+  background: #1769ff;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+}
+</style>
+
+<button id="tajikChatButton" onclick="tajikToggleChat()">
+  💬 Чати AI
+</button>
+
+<div id="tajikChatBox">
+  <div id="tajikChatHeader">
+    <span>🤖 TAJIK AI — Ёвари зеҳнӣ</span>
+    <span onclick="tajikToggleChat()" style="cursor:pointer">✖</span>
+  </div>
+
+  <div id="tajikChatMessages">
+    <div class="tajikMessage tajikBot">
+      Салом! Ман ёвари зеҳнии TAJIK AI ҳастам. Чӣ кӯмак кунам?
+    </div>
+  </div>
+
+  <div id="tajikChatControls">
+    <input id="tajikChatInput"
+      placeholder="Паёми худро нависед..."
+      onkeydown="if(event.key==='Enter')tajikSendMessage()">
+    <button id="tajikChatSend" onclick="tajikSendMessage()">
+      ➤
+    </button>
+  </div>
+</div>
+
+<script>
+function tajikToggleChat() {
+  const box = document.getElementById("tajikChatBox");
+  box.style.display =
+    box.style.display === "block" ? "none" : "block";
+}
+
+function tajikAddMessage(text, type) {
+  const messages = document.getElementById("tajikChatMessages");
+  const div = document.createElement("div");
+  div.className = "tajikMessage " +
+    (type === "user" ? "tajikUser" : "tajikBot");
+  div.textContent = text;
+  messages.appendChild(div);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+async function tajikSendMessage() {
+  const input = document.getElementById("tajikChatInput");
+  const button = document.getElementById("tajikChatSend");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  tajikAddMessage(message, "user");
+  input.value = "";
+  button.disabled = true;
+  button.textContent = "...";
+
+  const loading = "TAJIK AI ҷавоб тайёр мекунад...";
+  tajikAddMessage(loading, "bot");
+
+  try {
+    const response = await fetch(
+      "https://talking-photo-ai.hakimimuhamad0204.workers.dev/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: message
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    const messages = document.getElementById("tajikChatMessages");
+    messages.removeChild(messages.lastChild);
+
+    if (!response.ok) {
+      throw new Error(data.error || "Хатои сервер");
+    }
+
+    tajikAddMessage(
+      data.answer || "Ҷавоб гирифта нашуд.",
+      "bot"
+    );
+
+  } catch (error) {
+    const messages = document.getElementById("tajikChatMessages");
+    if (messages.lastChild &&
+        messages.lastChild.textContent === loading) {
+      messages.removeChild(messages.lastChild);
+    }
+    tajikAddMessage(
+      "Хато: " + error.message,
+      "bot"
+    );
+  }
+
+  button.disabled = false;
+  button.textContent = "➤";
+}
+</script>
+
 </body>
 </html>
