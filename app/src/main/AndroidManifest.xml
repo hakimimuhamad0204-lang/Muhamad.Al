@@ -1,3 +1,5 @@
+
+<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET"/>
@@ -5,6 +7,7 @@
     <application
         android:allowBackup="true"
         android:label="TAJIK AI"
+        android:icon="@drawable/file_0000000051b09211aebca400cbf48413"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:usesCleartextTraffic="false">
 
@@ -20,4 +23,5 @@
         </activity>
 
     </application>
+
 </manifest>
