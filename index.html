@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tg">
 <head>
@@ -5,253 +6,141 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090a0d">
 <title>TAJIK AI</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#090a0d;color:#fff;
- font-family:Arial,sans-serif
-}
+body{margin:0;background:#090a0d;color:#fff;font-family:Arial,sans-serif}
 .app{max-width:760px;margin:auto;padding:14px}
 header{text-align:center;padding:20px}
-.logo{
- font-size:30px;font-weight:bold;
- letter-spacing:3px;color:#f5d98b
-}
+.logo{font-size:30px;font-weight:bold;letter-spacing:3px;color:#f5d98b}
 .sub{color:#aaa;font-size:12px;margin-top:6px}
-nav{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:8px;margin-bottom:15px
-}
-nav button{
- padding:13px 5px;border-radius:12px;
- border:1px solid #70572b;
- background:#1b1b1b;color:#f5d98b;
- font-weight:bold
-}
-nav button.active{
- background:linear-gradient(135deg,#f5d98b,#b88632);
- color:#17120a
-}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:15px}
+nav button{padding:13px 5px;border-radius:12px;border:1px solid #70572b;background:#1b1b1b;color:#f5d98b;font-weight:bold}
+nav button.active{background:linear-gradient(135deg,#f5d98b,#b88632);color:#17120a}
 .page{display:none}
 .page.active{display:block}
-.card{
- background:#15171c;border:1px solid #57451d;
- border-radius:17px;padding:16px;margin:12px 0
-}
+.card{background:#15171c;border:1px solid #57451d;border-radius:17px;padding:16px;margin:12px 0}
 h2{font-size:19px;color:#f5d98b}
 h3{color:#f5d98b}
-label{
- display:block;color:#d7b75d;
- margin:13px 0 7px;font-size:14px
-}
-input,textarea,select{
- width:100%;padding:13px;background:#090a0d;
- color:white;border:1px solid #655126;
- border-radius:10px;font-size:15px
-}
+label{display:block;color:#d7b75d;margin:13px 0 7px;font-size:14px}
+input,textarea,select{width:100%;padding:13px;background:#090a0d;color:white;border:1px solid #655126;border-radius:10px;font-size:15px}
 textarea{min-height:100px}
 button{cursor:pointer}
-.action{
- width:100%;padding:14px;margin-top:12px;
- border:1px solid #f5d98b;border-radius:11px;
- background:linear-gradient(135deg,#f5d98b,#b88632);
- color:#17120a;font-weight:bold;font-size:15px
-}
-.secondary{
- background:#222;color:#f5d98b;
- border:1px solid #70572b
-}
-#chatMessages{
- height:45vh;min-height:260px;overflow-y:auto;
- padding:12px;background:#0e1014;
- border:1px solid #4d3d20;border-radius:13px
-}
-.msg{
- padding:11px;margin:8px 0;border-radius:12px;
- white-space:pre-wrap;overflow-wrap:anywhere;
- line-height:1.5
-}
+.action{width:100%;padding:14px;margin-top:12px;border:1px solid #f5d98b;border-radius:11px;background:linear-gradient(135deg,#f5d98b,#b88632);color:#17120a;font-weight:bold;font-size:15px}
+.secondary{background:#222;color:#f5d98b;border:1px solid #70572b}
+#chatMessages{height:45vh;min-height:260px;overflow-y:auto;padding:12px;background:#0e1014;border:1px solid #4d3d20;border-radius:13px}
+.msg{padding:11px;margin:8px 0;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
 .user{background:#5e4825;margin-left:15%}
 .bot{background:#202127;border:1px solid #66502c}
 .chatControls{display:flex;gap:8px;margin-top:10px}
 .chatControls input{flex:1;min-width:0}
 .chatControls button{width:55px;margin:0}
-.status{
- color:#f5d98b;text-align:center;
- margin:12px 0;white-space:pre-wrap
-}
-.small{color:#999;font-size:12px}
-#photoPreview,#videoPreview{
- display:none;width:100%;border-radius:12px;margin-top:12px
-}
-.teacherPanel{
- display:none;margin-top:12px;padding:13px;
- background:#101116;border:1px solid #70572b;
- border-radius:13px
-}
+.status{color:#f5d98b;text-align:center;margin:12px 0;white-space:pre-wrap}
+#photoPreview,#videoPreview{display:none;width:100%;border-radius:12px;margin-top:12px}
+.teacherPanel{display:none;margin-top:12px;padding:13px;background:#101116;border:1px solid #70572b;border-radius:13px}
 </style>
 </head>
-
 <body>
 <div class="app">
-
 <header>
- <div class="logo">TAJIK AI</div>
- <div class="sub">Ёвари зеҳнӣ • Омӯзиш • Эҷод</div>
+<div class="logo">TAJIK AI</div>
+<div class="sub">Ёвари зеҳнӣ • Омӯзиш • Эҷод</div>
 </header>
 
 <nav>
- <button type="button" class="active" id="tabChat">Чат AI</button>
- <button type="button" id="tabVideo">Видео</button>
- <button type="button" id="tabPhoto">Сурат</button>
+<button type="button" class="active" id="tabChat">Чат AI</button>
+<button type="button" id="tabVideo">Видео</button>
+<button type="button" id="tabPhoto">Сурат</button>
 </nav>
 
-<!-- ЧАТ -->
 <section class="page active" id="pageChat">
- <div class="card">
-  <h2>Чат AI</h2>
-
-  <div id="chatMessages">
-   <div class="msg bot">
-    Салом! Ман TAJIK AI ҳастам.
-    Саволи худро нависед.
-   </div>
-  </div>
-
-  <div class="chatControls">
-   <input id="chatInput" placeholder="Паёми худро нависед...">
-   <button class="action" id="chatSend">➤</button>
-  </div>
-
-  <button class="action secondary" id="teacherToggle">
-   📚 Омӯзгор — нақшаи дарс
-  </button>
-
-  <div class="teacherPanel" id="teacherPanel">
-   <h3>Нақшаи дарс</h3>
-
-   <label>Фан</label>
-   <input id="subject" placeholder="Забони тоҷикӣ">
-
-   <label>Синф</label>
-   <input id="grade" placeholder="Синфи 10">
-
-   <label>Мавзӯъ</label>
-   <input id="topic" placeholder="Мавзӯи дарс">
-
-   <button class="action" id="makePlan">
-    ТАРТИБ ДОДАНИ НАҚША
-   </button>
-  </div>
- </div>
+<div class="card">
+<h2>Чат AI</h2>
+<div id="chatMessages">
+<div class="msg bot">Салом! Ман TAJIK AI ҳастам. Саволи худро нависед.</div>
+</div>
+<div class="chatControls">
+<input id="chatInput" placeholder="Паёми худро нависед...">
+<button class="action" id="chatSend">➤</button>
+</div>
+<button class="action secondary" id="teacherToggle">📚 Омӯзгор — нақшаи дарс</button>
+<div class="teacherPanel" id="teacherPanel">
+<h3>Нақшаи дарс</h3>
+<label>Фан</label>
+<input id="subject" placeholder="Забони тоҷикӣ">
+<label>Синф</label>
+<input id="grade" placeholder="Синфи 10">
+<label>Мавзӯъ</label>
+<input id="topic" placeholder="Мавзӯи дарс">
+<button class="action" id="makePlan">ТАРТИБ ДОДАНИ НАҚША</button>
+</div>
+</div>
 </section>
 
-<!-- ВИДЕО -->
 <section class="page" id="pageVideo">
- <div class="card">
-  <h2>Сохтани видеои гуфтугӯкунанда</h2>
-
-  <label>Акси шахс</label>
-  <input type="file" id="image" accept="image/*">
-
-  <img id="photoPreview">
-
-  <label>Матни гуфтугӯ</label>
-  <textarea id="script" placeholder="Матнро нависед..."></textarea>
-
-  <label>Забон</label>
-  <select id="language">
-   <option value="tajik">Тоҷикӣ</option>
-   <option value="russian">Русӣ</option>
-  </select>
-
-  <label>Овоз</label>
-  <select id="voice">
-   <option value="">Овозҳо бор мешаванд...</option>
-  </select>
-
-  <label>Давомнокӣ</label>
-  <select id="seconds">
-   <option value="2">2 сония</option>
-   <option value="3">3 сония</option>
-   <option value="4" selected>4 сония</option>
-   <option value="5">5 сония</option>
-   <option value="6">6 сония</option>
-   <option value="8">8 сония</option>
-   <option value="10">10 сония</option>
-  </select>
-
-  <button class="action" id="createVideo">
-   СОХТАНИ ВИДЕО
-  </button>
-
-  <div class="status" id="videoStatus">
-   TAJIK AI омода аст.
-  </div>
- </div>
-
- <div class="card">
-  <h2>Видеои тайёр</h2>
-  <video id="videoPreview" controls playsinline></video>
-  <a id="downloadVideo" download="TAJIK-AI.mp4" style="display:none">
-   <button class="action">⬇ Боргирии видео</button>
-  </a>
- </div>
+<div class="card">
+<h2>Сохтани видеои гуфтугӯкунанда</h2>
+<label>Акси шахс</label>
+<input type="file" id="image" accept="image/*">
+<img id="photoPreview">
+<label>Матни гуфтугӯ</label>
+<textarea id="script" placeholder="Матнро нависед..."></textarea>
+<label>Забон</label>
+<select id="language">
+<option value="tajik">Тоҷикӣ</option>
+<option value="russian">Русӣ</option>
+</select>
+<label>Овоз</label>
+<select id="voice"><option value="">Овозҳо бор мешаванд...</option></select>
+<label>Давомнокӣ</label>
+<select id="seconds">
+<option value="2">2 сония</option>
+<option value="3">3 сония</option>
+<option value="4" selected>4 сония</option>
+<option value="5">5 сония</option>
+<option value="6">6 сония</option>
+<option value="8">8 сония</option>
+<option value="10">10 сония</option>
+</select>
+<button class="action" id="createVideo">СОХТАНИ ВИДЕО</button>
+<div class="status" id="videoStatus">TAJIK AI омода аст.</div>
+</div>
+<div class="card">
+<h2>Видеои тайёр</h2>
+<video id="videoPreview" controls playsinline></video>
+<a id="downloadVideo" download="TAJIK-AI.mp4" style="display:none">
+<button class="action">⬇ Боргирии видео</button>
+</a>
+</div>
 </section>
 
-<!-- СУРАТ -->
 <section class="page" id="pagePhoto">
- <div class="card">
-  <h2>Таҳрири сурат</h2>
-
-  <label>Суратро интихоб кунед</label>
-  <input type="file" id="editImage" accept="image/*">
-
-  <label>Тавсифи тағйирот</label>
-  <textarea id="editPrompt" placeholder="Чӣ гуна суратро тағйир диҳем?"></textarea>
-
-  <button class="action" id="photoButton">
-   ОҒОЗИ ТАҲРИР
-  </button>
-
-  <div class="status" id="photoStatus">
-   Сервери таҳрири сурат ҳанӯз пайваст нашудааст.
-  </div>
- </div>
+<div class="card">
+<h2>Таҳрири сурат бо AI</h2>
+<label>Суратро интихоб кунед</label>
+<input type="file" id="editImage" accept="image/*">
+<label>Тавсифи тағйирот</label>
+<textarea id="editPrompt" placeholder="Масалан: Заминаро ба соҳили баҳр иваз кун..."></textarea>
+<button class="action" id="photoButton">ОҒОЗИ ТАҲРИР</button>
+<div class="status" id="photoStatus">Сурат интихоб кунед ва тағйиротро нависед.</div>
+</div>
 </section>
-
 </div>
 
 <script>
 "use strict";
-
-const SERVER =
-"https://talking-photo-ai.hakimimuhamad0204.workers.dev";
-
-/* ГУЗАРИШИ САҲИФАҲО */
+const SERVER="https://talking-photo-ai.hakimimuhamad0204.workers.dev";
 
 function showPage(name){
- document.querySelectorAll(".page").forEach(p=>{
-  p.classList.remove("active");
- });
-
- document.querySelectorAll("nav button").forEach(b=>{
-  b.classList.remove("active");
- });
-
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
  document.getElementById("page"+name).classList.add("active");
  document.getElementById("tab"+name).classList.add("active");
 }
-
 document.getElementById("tabChat").onclick=()=>showPage("Chat");
 document.getElementById("tabVideo").onclick=()=>showPage("Video");
 document.getElementById("tabPhoto").onclick=()=>showPage("Photo");
 
-/* ЧАТ AI */
-
 const chatMessages=document.getElementById("chatMessages");
-
 function addMessage(text,type){
  const item=document.createElement("div");
  item.className="msg "+type;
@@ -259,39 +148,28 @@ function addMessage(text,type){
  chatMessages.appendChild(item);
  chatMessages.scrollTop=chatMessages.scrollHeight;
 }
-
 async function askAI(message){
  const response=await fetch(SERVER+"/chat",{
   method:"POST",
   headers:{"Content-Type":"application/json"},
-  body:JSON.stringify({message:message})
+  body:JSON.stringify({message})
  });
-
  const data=await response.json();
-
- if(!response.ok){
-  throw new Error(data.error||data.message||"Хатои сервер");
- }
-
+ if(!response.ok)throw new Error(data.error||data.message||"Хатои сервер");
  return data.answer||data.reply||data.message||"Ҷавоб гирифта нашуд.";
 }
-
 async function sendChat(){
  const input=document.getElementById("chatInput");
  const button=document.getElementById("chatSend");
  const message=input.value.trim();
-
  if(!message)return;
-
  addMessage(message,"user");
  input.value="";
  button.disabled=true;
-
  const loading=document.createElement("div");
  loading.className="msg bot";
  loading.textContent="TAJIK AI ҷавоб тайёр мекунад...";
  chatMessages.appendChild(loading);
-
  try{
   const answer=await askAI(message);
   loading.remove();
@@ -299,70 +177,38 @@ async function sendChat(){
  }catch(error){
   loading.remove();
   addMessage("Хато: "+error.message,"bot");
- }finally{
-  button.disabled=false;
- }
+ }finally{button.disabled=false;}
 }
-
 document.getElementById("chatSend").onclick=sendChat;
-
 document.getElementById("chatInput").onkeydown=e=>{
  if(e.key==="Enter")sendChat();
 };
 
-/* ОМӮЗГОР */
-
 document.getElementById("teacherToggle").onclick=()=>{
  const panel=document.getElementById("teacherPanel");
- panel.style.display=
- panel.style.display==="block"?"none":"block";
+ panel.style.display=panel.style.display==="block"?"none":"block";
 };
-
 document.getElementById("makePlan").onclick=async()=>{
  const subject=document.getElementById("subject").value.trim();
  const grade=document.getElementById("grade").value.trim();
  const topic=document.getElementById("topic").value.trim();
-
  if(!subject||!grade||!topic){
   addMessage("Фан, синф ва мавзӯъро пур кунед.","bot");
   return;
  }
-
- const prompt=`
-Барои омӯзгор нақшаи муфассали дарси 45-дақиқаина таҳия кун.
-
+ const prompt=`Барои омӯзгор нақшаи муфассали дарси 45-дақиқаина таҳия кун.
 Фан: ${subject}
 Синф: ${grade}
 Мавзӯъ: ${topic}
-
-Бо забони адабии тоҷикӣ ва имлои дуруст навис.
-
-Дохил кун:
-1. Мақсадҳои таълимӣ, тарбиявӣ ва инкишофдиҳанда.
-2. Таҷҳизоти дарс.
-3. Ҷараёни дарс аз марҳилаи I то VII.
-4. Барои ҳар марҳила вақти дақиқ.
-5. Фаъолияти омӯзгор ва хонандагон.
-6. Саволҳо ва машқҳои амалӣ.
-7. Ҷамъбаст ва баҳогузорӣ.
-8. Вазифаи хонагӣ.
-9. Тавсия ба омӯзгор.
-
-Ҷамъи вақтҳо бояд дақиқ 45 дақиқа бошад.
-Нақша бояд муфассал ва барои истифода дар мактаб омода бошад.
-`;
-
+Бо забони адабии тоҷикӣ навис. Мақсадҳо, таҷҳизот, марҳилаҳои I то VII, вақти ҳар марҳила, фаъолияти омӯзгор ва хонандагон, машқҳо, баҳогузорӣ ва вазифаи хонагиро дохил кун. Ҷамъи вақт дақиқ 45 дақиқа бошад.`;
  showPage("Chat");
  addMessage("Нақшаи дарс: "+topic,"user");
-
  const button=document.getElementById("makePlan");
  button.disabled=true;
-
  const loading=document.createElement("div");
  loading.className="msg bot";
  loading.textContent="Нақша омода мешавад...";
  chatMessages.appendChild(loading);
-
  try{
   const answer=await askAI(prompt);
   loading.remove();
@@ -370,163 +216,93 @@ document.getElementById("makePlan").onclick=async()=>{
  }catch(error){
   loading.remove();
   addMessage("Хато: "+error.message,"bot");
- }finally{
-  button.disabled=false;
- }
+ }finally{button.disabled=false;}
 };
 
-/* АКС */
-
 const imageInput=document.getElementById("image");
-
 imageInput.onchange=()=>{
  const file=imageInput.files[0];
  if(!file)return;
-
  const preview=document.getElementById("photoPreview");
  preview.src=URL.createObjectURL(file);
  preview.style.display="block";
 };
 
-/* ОВОЗҲО */
-
 async function loadVoices(){
  const select=document.getElementById("voice");
-
  try{
   const response=await fetch(SERVER+"/voices");
   const data=await response.json();
-
   if(!response.ok)throw new Error("Овозҳо дастрас нестанд");
-
   const voices=data.voices||[];
   select.innerHTML="";
-
   if(!voices.length){
    select.innerHTML='<option value="">Овоз ёфт нашуд</option>';
    return;
   }
-
   voices.forEach(v=>{
    const option=document.createElement("option");
    option.value=v.id;
    option.textContent=v.name||v.id;
    select.appendChild(option);
   });
-
  }catch(error){
   select.innerHTML='<option value="">Хатои боркунии овозҳо</option>';
   document.getElementById("videoStatus").textContent=error.message;
  }
 }
-
-function wait(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
-}
-
-/* ИНТИЗОРИИ ОВОЗ */
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 
 async function waitForAudio(audioId,imagePath,seconds){
  for(let i=0;i<120;i++){
   await wait(5000);
-
   const response=await fetch(SERVER+"/finish",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({
-    audio_id:audioId,
-    image_path:imagePath,
-    seconds:seconds
-   })
+   body:JSON.stringify({audio_id:audioId,image_path:imagePath,seconds})
   });
-
   const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||"Хатои сохтани овоз");
-  }
-
+  if(!response.ok)throw new Error(data.error||"Хатои сохтани овоз");
   if(data.video_id)return data.video_id;
-
-  if(data.status==="error"){
-   throw new Error("Сохтани овоз иҷро нашуд");
-  }
-
-  document.getElementById("videoStatus").textContent=
-  "Овоз сохта мешавад...";
+  if(data.status==="error")throw new Error("Сохтани овоз иҷро нашуд");
+  document.getElementById("videoStatus").textContent="Овоз сохта мешавад...";
  }
-
  throw new Error("Вақти интизорӣ ба охир расид");
 }
-
-/* ИНТИЗОРИИ ВИДЕО */
 
 async function waitForVideo(videoId){
  for(let i=0;i<180;i++){
   await wait(5000);
-
-  const response=await fetch(
-   SERVER+"/status?id="+encodeURIComponent(videoId)
-  );
-
+  const response=await fetch(SERVER+"/status?id="+encodeURIComponent(videoId));
   const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||"Хатои видео");
-  }
-
-  if(data.status==="complete"&&data.video_url){
-   return data.video_url;
-  }
-
-  if(data.status==="error"){
-   throw new Error(data.error||"Видео сохта нашуд");
-  }
-
-  document.getElementById("videoStatus").textContent=
-  "Видео сохта мешавад...";
+  if(!response.ok)throw new Error(data.error||"Хатои видео");
+  if(data.status==="complete"&&data.video_url)return data.video_url;
+  if(data.status==="error")throw new Error(data.error||"Видео сохта нашуд");
+  document.getElementById("videoStatus").textContent="Видео сохта мешавад...";
  }
-
  throw new Error("Вақти интизорӣ ба охир расид");
 }
-
+ 
 /* СОХТАНИ ВИДЕО */
-
-async function createVideo(){
- const image=imageInput.files[0];
- const script=document.getElementById("script").value.trim();
+document.getElementById("createVideo").onclick=async()=>{
+ const file=document.getElementById("image").files[0];
+ const text=document.getElementById("script").value.trim();
  const voice=document.getElementById("voice").value;
  const seconds=Number(document.getElementById("seconds").value);
-
  const status=document.getElementById("videoStatus");
  const button=document.getElementById("createVideo");
 
- if(!image){
-  alert("Аввал аксро интихоб кунед");
-  return;
- }
-
- if(!script){
-  alert("Матни гуфтугӯро нависед");
-  return;
- }
-
- if(!voice){
-  alert("Овозро интихоб кунед");
-  return;
- }
+ if(!file){status.textContent="Аввал суратро интихоб кунед.";return;}
+ if(!text){status.textContent="Матни гуфтугӯро нависед.";return;}
+ if(!voice){status.textContent="Овозро интихоб кунед.";return;}
 
  button.disabled=true;
-
- document.getElementById("downloadVideo").style.display="none";
- document.getElementById("videoPreview").style.display="none";
+ status.textContent="Сурат ва матн фиристода мешаванд...";
 
  try{
-  status.textContent="Акс фиристода мешавад...";
-
   const form=new FormData();
-  form.append("image",image);
-  form.append("text",script);
+  form.append("image",file);
+  form.append("text",text);
   form.append("voice",voice);
   form.append("seconds",String(seconds));
 
@@ -534,56 +310,157 @@ async function createVideo(){
    method:"POST",
    body:form
   });
-
   const data=await response.json();
 
-  if(!response.ok){
-   throw new Error(data.error||"Хатои сервер");
+  if(!response.ok)throw new Error(data.error||"Хатои оғози видео");
+
+  const audioId=data.audio_id||data.id;
+  const imagePath=data.image_path;
+
+  if(!audioId||!imagePath){
+   throw new Error("Маълумоти зарурии сервер гирифта нашуд.");
   }
 
-  if(!data.audio_id||!data.image_path){
-   throw new Error("Ҷавоби сервер нопурра аст");
-  }
+  status.textContent="Овоз сохта мешавад...";
+  const videoId=await waitForAudio(audioId,imagePath,seconds);
 
-  status.textContent="Овоз омода мешавад...";
-
-  const videoId=await waitForAudio(
-   data.audio_id,
-   data.image_path,
-   seconds
-  );
-
-  status.textContent="Видео сохта мешавад...";
-
+  status.textContent="Видео омода мешавад...";
   const videoUrl=await waitForVideo(videoId);
 
   const video=document.getElementById("videoPreview");
   video.src=videoUrl;
   video.style.display="block";
+  video.load();
 
   const download=document.getElementById("downloadVideo");
   download.href=videoUrl;
   download.style.display="block";
 
   status.textContent="Видео тайёр шуд!";
-
  }catch(error){
-  status.textContent="Хато: "+error.message;
+  status.textContent="ХАТО: "+error.message;
  }finally{
   button.disabled=false;
  }
-}
-
-document.getElementById("createVideo").onclick=createVideo;
-
-/* СУРАТ */
-
-document.getElementById("photoButton").onclick=()=>{
- document.getElementById("photoStatus").textContent=
- "Сервери таҳрири сурат ҳанӯз пайваст нашудааст.";
 };
 
-/* ОҒОЗ */
+/* ТАҲРИРИ СУРАТ БО AI */
+document.getElementById("photoButton").onclick=async()=>{
+ const file=document.getElementById("editImage").files[0];
+ const prompt=document.getElementById("editPrompt").value.trim();
+ const status=document.getElementById("photoStatus");
+ const button=document.getElementById("photoButton");
+
+ if(!file){
+  status.textContent="Аввал суратро интихоб кунед.";
+  return;
+ }
+ if(!prompt){
+  status.textContent="Тавсифи тағйиротро нависед.";
+  return;
+ }
+
+ button.disabled=true;
+
+ try{
+  status.textContent="Сурат ба сервер фиристода мешавад...";
+
+  const form=new FormData();
+  form.append("image",file);
+  form.append("prompt",prompt);
+
+  const response=await fetch(SERVER+"/edit-photo",{
+   method:"POST",
+   body:form
+  });
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"Хатои фиристодани сурат");
+  }
+
+  const jobId=data.id||data.job_id;
+
+  if(!jobId){
+   throw new Error("Рақами кори таҳрир гирифта нашуд.");
+  }
+
+  status.textContent="AI суратро таҳрир мекунад...";
+
+  let result=null;
+
+  for(let i=0;i<90;i++){
+   await wait(5000);
+
+   const check=await fetch(
+    SERVER+"/edit-photo-status?id="+encodeURIComponent(jobId)
+   );
+
+   result=await check.json();
+
+   if(!check.ok){
+    throw new Error(result.error||"Хатои санҷиши ҳолат");
+   }
+
+   if(result.status==="complete"||result.status==="completed"||result.status==="success"){
+    break;
+   }
+
+   if(result.status==="error"||result.status==="failed"){
+    throw new Error(result.error||"Таҳрири сурат иҷро нашуд.");
+   }
+
+   status.textContent="AI кор карда истодааст... Лутфан интизор шавед.";
+  }
+
+  const imageUrl=
+   result?.downloads?.[0]?.url||
+   result?.image_url||
+   result?.url||
+   result?.output_url;
+
+  if(!imageUrl){
+   throw new Error("Сурати тайёр аз сервер гирифта нашуд.");
+  }
+
+  const preview=document.createElement("img");
+  preview.src=imageUrl;
+  preview.alt="Сурати таҳриршуда";
+  preview.style.width="100%";
+  preview.style.borderRadius="12px";
+  preview.style.marginTop="15px";
+
+  const old=document.getElementById("editedPhoto");
+  if(old)old.remove();
+
+  preview.id="editedPhoto";
+  document.getElementById("pagePhoto").appendChild(preview);
+
+  const link=document.createElement("a");
+  link.href=imageUrl;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="⬇ Кушодан ва боргирии сурати тайёр";
+  link.style.display="block";
+  link.style.textAlign="center";
+  link.style.padding="15px";
+  link.style.color="#f5d98b";
+  link.style.marginTop="10px";
+
+  const oldLink=document.getElementById("photoDownload");
+  if(oldLink)oldLink.remove();
+
+  link.id="photoDownload";
+  document.getElementById("pagePhoto").appendChild(link);
+
+  status.textContent="Таҳрири сурат анҷом ёфт!";
+ }catch(error){
+  status.textContent="ХАТО: "+error.message;
+ }finally{
+  button.disabled=false;
+ }
+};
 
 loadVoices();
 
