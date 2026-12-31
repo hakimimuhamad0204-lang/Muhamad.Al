@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tg">
 <head>
@@ -7,9 +8,8 @@
 <title>tajvis</title>
 <style>
 :root{
-  --bg:#101114;--panel:#18191e;--panel2:#202127;--line:#303139;
-  --text:#f5f5f6;--muted:#a4a5ad;--gold:#e7bd68;--gold2:#b98738;
-  --purple:#a78bfa;--cyan:#63d8d1;--blue:#79a9ff;
+--bg:#101114;--panel:#18191e;--panel2:#202127;--line:#303139;
+--text:#f5f5f6;--muted:#a4a5ad;--gold:#e7bd68;
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
@@ -20,7 +20,7 @@ button{cursor:pointer}
 .topbar{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #25262c;flex-shrink:0}
 .brand{font-weight:800;font-size:21px;letter-spacing:2px;color:var(--gold)}
 .top-actions{display:flex;gap:9px;align-items:center}
-.icon-btn{width:39px;height:39px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#eee;font-size:18px}
+.icon-btn{min-width:39px;height:39px;padding:0 10px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:#eee;font-size:17px}
 .page{display:none;flex:1;min-height:0}
 .page.active{display:flex;flex-direction:column}
 .chat-page{height:calc(100dvh - 65px);max-height:1000px}
@@ -68,20 +68,29 @@ textarea{min-height:105px;resize:vertical;line-height:1.5}
 .video-page .page-heading .symbol{background:#302344}
 .photo-page .page-heading .symbol{background:#173435}
 .premium-page .page-heading .symbol{background:#3b2d19}
+.account-page .page-heading .symbol{background:#303044}
 .feature-list{color:#d6d6dc;line-height:1.9;padding-left:20px}
 .price{font-size:32px;color:var(--gold);font-weight:800;margin:8px 0}
 .small{font-size:12px;color:var(--muted);line-height:1.5}
 .back-link{background:none;border:0;color:#bbb;padding:7px 0 15px;text-align:left}
 a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;padding:10px}
+.account-tabs{display:flex;gap:8px;margin-bottom:14px}
+.account-tabs button{flex:1;padding:12px;border-radius:10px;background:#292a31;border:1px solid #42434c;color:#ddd}
+.account-tabs button.selected{background:#57472d;color:#ffe1a0;border-color:#a9874b}
+.profile-line{padding:13px 0;border-bottom:1px solid #303139;color:#ddd}
+.profile-line span{color:var(--muted);display:block;font-size:12px;margin-bottom:5px}
+.hidden{display:none!important}
 @media(min-width:760px){.chat-scroll{padding-top:40px}.welcome{margin-top:14vh}.bubble{font-size:16px}}
 @media(max-width:520px){.app{padding:0 12px}.topbar{height:57px}.chat-page{height:calc(100dvh - 58px)}.welcome h1{font-size:25px}.welcome{margin-top:11vh}.tool-page{padding-top:20px}.panel{padding:15px}}
 </style>
 </head>
 <body>
 <div class="app">
+
 <header class="topbar">
 <div class="brand">tajvis</div>
 <div class="top-actions">
+<button class="icon-btn" id="accountButton" title="Аккаунт">👤</button>
 <button class="icon-btn" id="newChat" title="Чати нав">✎</button>
 </div>
 </header>
@@ -95,7 +104,6 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 </div>
 <div class="messages" id="chatMessages"></div>
 </main>
-
 <div class="composer-wrap">
 <div class="composer">
 <div class="plus-wrap">
@@ -104,7 +112,8 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 <button data-page="Video">🎬 Видео созед</button>
 <button data-page="Photo">🖼️ Таҳрири сурат</button>
 <button data-page="Teacher">📚 Нақшаи дарс</button>
-<button class="menu-premium" data-page="Premium">👑 tajvis Premium</button>
+<button data-page="Premium" class="menu-premium">👑 tajvis Premium</button>
+<button data-page="Account">👤 Аккаунт</button>
 </div>
 </div>
 <textarea id="chatInput" rows="1" placeholder="Паём нависед..."></textarea>
@@ -114,12 +123,45 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 </div>
 </section>
 
-<section class="page tool-page video-page" id="pageVideo">
+<section class="page tool-page account-page" id="pageAccount">
 <button class="back-link" data-page="Chat">← Бозгашт ба чат</button>
 <div class="page-heading">
-<div class="symbol">🎬</div>
-<div><h1>Видео</h1><p>Аз сурат видеои гуфтугӯкунанда созед</p></div>
+<div class="symbol">👤</div>
+<div><h1>Аккаунти tajvis</h1><p>Сабти ном, воридшавӣ ва хотираи шахсӣ</p></div>
 </div>
+<div class="panel" id="authPanel">
+<div class="account-tabs">
+<button id="showLogin" class="selected">Воридшавӣ</button>
+<button id="showRegister">Сабти ном</button>
+</div>
+<div id="registerFields" class="hidden">
+<label>Номи шумо</label>
+<input id="regName" autocomplete="name" placeholder="Ному насаб">
+</div>
+<label>Рақами телефон</label>
+<input id="authPhone" type="tel" autocomplete="tel" placeholder="Масалан: 992900000000">
+<label>Рамз</label>
+<input id="authPassword" type="password" autocomplete="current-password" placeholder="Ҳадди ақал 8 аломат">
+<button class="action" id="authSubmit">ВОРИД ШУДАН</button>
+<div class="status" id="authStatus"></div>
+</div>
+<div class="panel hidden" id="profilePanel">
+<h3>Профили ман</h3>
+<div class="profile-line"><span>Ном</span><b id="profileName">—</b></div>
+<div class="profile-line"><span>Телефон</span><b id="profilePhone">—</b></div>
+<div class="profile-line"><span>Premium</span><b id="profilePremium">—</b></div>
+<label>Хотираи шахсии tajvis</label>
+<p class="small">Маълумоте нависед, ки мехоҳед tajvis дар суҳбатҳои оянда ба назар гирад.</p>
+<textarea id="memoryInput" maxlength="20000" placeholder="Масалан: Ман омӯзгори забони тоҷикӣ ҳастам..."></textarea>
+<button class="action" id="saveMemory">ЗАХИРА КАРДАНИ ХОТИРА</button>
+<div class="status" id="memoryStatus"></div>
+<button class="action secondary" id="logoutButton">БАРОМАДАН АЗ АККАУНТ</button>
+</div>
+</section>
+
+<section class="page tool-page video-page" id="pageVideo">
+<button class="back-link" data-page="Chat">← Бозгашт ба чат</button>
+<div class="page-heading"><div class="symbol">🎬</div><div><h1>Видео</h1><p>Аз сурат видеои гуфтугӯкунанда созед</p></div></div>
 <div class="panel">
 <label>Акси шахс</label>
 <input type="file" id="image" accept="image/*">
@@ -127,20 +169,14 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 <label>Матни гуфтугӯ</label>
 <textarea id="script" placeholder="Матнеро нависед, ки шахс бояд гӯяд..."></textarea>
 <label>Забон</label>
-<select id="language">
-<option value="tajik">Тоҷикӣ</option>
-<option value="russian">Русӣ</option>
-</select>
+<select id="language"><option value="tajik">Тоҷикӣ</option><option value="russian">Русӣ</option></select>
 <label>Овоз</label>
 <select id="voice"><option value="">Овозҳо бор мешаванд...</option></select>
 <label>Давомнокӣ</label>
 <select id="seconds">
-<option value="2">2 сония</option>
-<option value="3">3 сония</option>
-<option value="4" selected>4 сония</option>
-<option value="5">5 сония</option>
-<option value="6">6 сония</option>
-<option value="8">8 сония</option>
+<option value="2">2 сония</option><option value="3">3 сония</option>
+<option value="4" selected>4 сония</option><option value="5">5 сония</option>
+<option value="6">6 сония</option><option value="8">8 сония</option>
 <option value="10">10 сония</option>
 </select>
 <button class="action" id="createVideo">СОХТАНИ ВИДЕО</button>
@@ -155,10 +191,7 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 
 <section class="page tool-page photo-page" id="pagePhoto">
 <button class="back-link" data-page="Chat">← Бозгашт ба чат</button>
-<div class="page-heading">
-<div class="symbol">🖼️</div>
-<div><h1>Таҳрири сурат</h1><p>Суратро бо тавсифи худ тағйир диҳед</p></div>
-</div>
+<div class="page-heading"><div class="symbol">🖼️</div><div><h1>Таҳрири сурат</h1><p>Суратро бо тавсифи худ тағйир диҳед</p></div></div>
 <div class="panel">
 <label>Суратро интихоб кунед</label>
 <input type="file" id="editImage" accept="image/*">
@@ -173,17 +206,11 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 
 <section class="page tool-page teacher-page" id="pageTeacher">
 <button class="back-link" data-page="Chat">← Бозгашт ба чат</button>
-<div class="page-heading">
-<div class="symbol">📚</div>
-<div><h1>Омӯзгор</h1><p>Тартиб додани нақшаи яксоатаи дарс</p></div>
-</div>
+<div class="page-heading"><div class="symbol">📚</div><div><h1>Омӯзгор</h1><p>Тартиб додани нақшаи яксоатаи дарс</p></div></div>
 <div class="panel">
-<label>Фан</label>
-<input id="subject" placeholder="Масалан: Забони тоҷикӣ">
-<label>Синф</label>
-<input id="grade" placeholder="Масалан: Синфи 10">
-<label>Мавзӯи дарс</label>
-<input id="topic" placeholder="Масалан: Исм">
+<label>Фан</label><input id="subject" placeholder="Масалан: Забони тоҷикӣ">
+<label>Синф</label><input id="grade" placeholder="Масалан: Синфи 10">
+<label>Мавзӯи дарс</label><input id="topic" placeholder="Масалан: Исм">
 <button class="action" id="makePlan">ТАРТИБ ДОДАНИ НАҚША</button>
 <div class="status" id="teacherStatus"></div>
 </div>
@@ -191,10 +218,7 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 
 <section class="page tool-page premium-page" id="pagePremium">
 <button class="back-link" data-page="Chat">← Бозгашт ба чат</button>
-<div class="page-heading">
-<div class="symbol">👑</div>
-<div><h1>tajvis Premium</h1><p>Имкониятҳои васеъ барои эҷод</p></div>
-</div>
+<div class="page-heading"><div class="symbol">👑</div><div><h1>tajvis Premium</h1><p>Имкониятҳои васеъ барои эҷод</p></div></div>
 <div class="panel">
 <div class="price">30 сомонӣ <span class="small">/ 1 моҳ</span></div>
 <ul class="feature-list">
@@ -211,9 +235,28 @@ a.download{display:block;text-align:center;color:var(--gold);margin-top:13px;pad
 
 <script>
 "use strict";
+
 const SERVER="https://talking-photo-ai.hakimimuhamad0204.workers.dev";
 const $=id=>document.getElementById(id);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+let tajvisToken=localStorage.getItem("tajvis_token")||"";
+let tajvisUser=null;
+let tajvisMemory="";
+
+function authHeaders(){
+return {
+"Content-Type":"application/json",
+"Authorization":"Bearer "+tajvisToken
+};
+}
+
+async function api(path,options={}){
+const response=await fetch(SERVER+path,options);
+const data=await response.json().catch(()=>({}));
+if(!response.ok)throw new Error(data.error||data.message||"Хатои сервер");
+return data;
+}
 
 function showPage(name){
 document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -221,13 +264,15 @@ const page=$("page"+name);
 if(page)page.classList.add("active");
 $("plusMenu").classList.remove("open");
 if(name==="Chat")$("chatInput").focus();
+if(name==="Account")refreshAccount();
 }
 
 document.querySelectorAll("[data-page]").forEach(button=>{
 button.addEventListener("click",()=>showPage(button.dataset.page));
 });
 
-$("plusButton").onclick=()=> $("plusMenu").classList.toggle("open");
+$("plusButton").onclick=()=>$("plusMenu").classList.toggle("open");
+$("accountButton").onclick=()=>showPage("Account");
 
 document.addEventListener("click",e=>{
 if(!e.target.closest(".plus-wrap"))$("plusMenu").classList.remove("open");
@@ -240,34 +285,186 @@ $("chatInput").value="";
 showPage("Chat");
 };
 
+/* ЧАТ */
 function addMessage(text,type){
 $("welcome").style.display="none";
 const row=document.createElement("div");
 row.className="msg-row "+(type==="user"?"user-row":"");
-
 if(type!=="user"){
 const avatar=document.createElement("div");
 avatar.className="avatar";
 avatar.textContent="t";
 row.appendChild(avatar);
 }
-
 const bubble=document.createElement("div");
 bubble.className="bubble "+(type==="user"?"user-bubble":"bot-bubble");
 bubble.textContent=text;
 row.appendChild(bubble);
-
 $("chatMessages").appendChild(row);
 $("chatScroll").scrollTop=$("chatScroll").scrollHeight;
 return bubble;
 }
 
+/* АККАУНТ */
+let authMode="login";
+
+function setAuthMode(mode){
+authMode=mode;
+$("showLogin").classList.toggle("selected",mode==="login");
+$("showRegister").classList.toggle("selected",mode==="register");
+$("registerFields").classList.toggle("hidden",mode!=="register");
+$("authSubmit").textContent=mode==="login"?"ВОРИД ШУДАН":"САБТИ НОМ";
+$("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
+$("authStatus").textContent="";
+}
+
+$("showLogin").onclick=()=>setAuthMode("login");
+$("showRegister").onclick=()=>setAuthMode("register");
+
+async function loadAccount(){
+if(!tajvisToken)return false;
+try{
+const data=await api("/account/me",{headers:authHeaders()});
+tajvisUser=data.user||data.account||data;
+return true;
+}catch(error){
+tajvisToken="";
+tajvisUser=null;
+localStorage.removeItem("tajvis_token");
+return false;
+}
+}
+
+async function loadMemory(){
+if(!tajvisToken)return;
+try{
+const data=await api("/memory",{headers:authHeaders()});
+if(typeof data.memory==="string"){
+tajvisMemory=data.memory;
+}else if(data.memory&&typeof data.memory==="object"){
+tajvisMemory=data.memory.text||data.memory.content||"";
+}else{
+tajvisMemory="";
+}
+$("memoryInput").value=tajvisMemory;
+}catch(error){
+$("memoryStatus").textContent="Хотира бор карда нашуд: "+error.message;
+}
+}
+
+async function refreshAccount(){
+if(tajvisToken){
+const ok=await loadAccount();
+if(ok){
+$("authPanel").classList.add("hidden");
+$("profilePanel").classList.remove("hidden");
+$("profileName").textContent=tajvisUser.name||"—";
+$("profilePhone").textContent=tajvisUser.phone||"—";
+$("profilePremium").textContent=tajvisUser.premium?"Фаъол":"Ғайрифаъол";
+await loadMemory();
+return;
+}
+}
+$("authPanel").classList.remove("hidden");
+$("profilePanel").classList.add("hidden");
+}
+
+$("authSubmit").onclick=async()=>{
+const phone=$("authPhone").value.trim();
+const password=$("authPassword").value;
+const name=$("regName").value.trim();
+
+if(!phone||!password){
+$("authStatus").textContent="Рақами телефон ва рамзро пур кунед.";
+return;
+}
+if(authMode==="register"&&!name){
+$("authStatus").textContent="Номи худро нависед.";
+return;
+}
+if(password.length<8){
+$("authStatus").textContent="Рамз бояд на камтар аз 8 аломат бошад.";
+return;
+}
+
+const button=$("authSubmit");
+button.disabled=true;
+$("authStatus").textContent="Лутфан интизор шавед...";
+
+try{
+const endpoint=authMode==="register"?"/auth/register":"/auth/login";
+const body=authMode==="register"
+?{name:name,phone:phone,password:password}
+:{phone:phone,password:password};
+
+const data=await api(endpoint,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(body)
+});
+
+if(!data.token)throw new Error("Токени аккаунт аз сервер гирифта нашуд.");
+
+tajvisToken=data.token;
+localStorage.setItem("tajvis_token",tajvisToken);
+tajvisUser=data.user||data.account||null;
+
+$("authStatus").textContent="Аккаунт фаъол шуд!";
+await refreshAccount();
+
+}catch(error){
+$("authStatus").textContent="ХАТО: "+error.message;
+}finally{
+button.disabled=false;
+}
+};
+
+$("saveMemory").onclick=async()=>{
+const memory=$("memoryInput").value.trim();
+const button=$("saveMemory");
+button.disabled=true;
+$("memoryStatus").textContent="Хотира захира мешавад...";
+try{
+await api("/memory",{
+method:"POST",
+headers:authHeaders(),
+body:JSON.stringify({memory:memory})
+});
+tajvisMemory=memory;
+$("memoryStatus").textContent="Хотираи шумо бомуваффақият захира шуд.";
+}catch(error){
+$("memoryStatus").textContent="ХАТО: "+error.message;
+}finally{
+button.disabled=false;
+}
+};
+
+$("logoutButton").onclick=()=>{
+tajvisToken="";
+tajvisUser=null;
+tajvisMemory="";
+localStorage.removeItem("tajvis_token");
+$("memoryInput").value="";
+$("authPassword").value="";
+$("authStatus").textContent="Шумо аз аккаунт баромадед.";
+$("profilePanel").classList.add("hidden");
+$("authPanel").classList.remove("hidden");
+setAuthMode("login");
+};
+
+/* ИСТИФОДАИ ХОТИРА ДАР ЧАТ */
 async function askAI(message){
+const fullMessage=tajvisMemory
+?"Хотираи шахсии корбар (барои ба назар гирифтан дар ҷавоб):\n"+
+tajvisMemory+"\n\nПаёми нави корбар:\n"+message
+:message;
+
 const response=await fetch(SERVER+"/chat",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
-body:JSON.stringify({message})
+body:JSON.stringify({message:fullMessage})
 });
+
 const data=await response.json().catch(()=>({}));
 if(!response.ok)throw new Error(data.error||data.message||"Хатои сервер");
 return data.answer||data.reply||data.message||"Ҷавоб гирифта нашуд.";
@@ -298,19 +495,18 @@ $("chatScroll").scrollTop=$("chatScroll").scrollHeight;
 }
 
 $("chatSend").onclick=sendChat;
-
 $("chatInput").addEventListener("keydown",e=>{
 if(e.key==="Enter"&&!e.shiftKey){
 e.preventDefault();
 sendChat();
 }
 });
-
 $("chatInput").addEventListener("input",e=>{
 e.target.style.height="auto";
 e.target.style.height=Math.min(e.target.scrollHeight,150)+"px";
 });
 
+/* НАКШАИ ДАРС */
 $("makePlan").onclick=async()=>{
 const subject=$("subject").value.trim();
 const grade=$("grade").value.trim();
@@ -331,7 +527,6 @@ const prompt=`Барои омӯзгор нақшаи муфассали дарс
 button.disabled=true;
 $("teacherStatus").textContent="Нақша омода мешавад...";
 showPage("Chat");
-
 addMessage("Нақшаи дарс: "+topic,"user");
 const loading=addMessage("Нақша тартиб дода мешавад...","bot");
 
@@ -346,6 +541,7 @@ button.disabled=false;
 }
 };
 
+/* ВИДЕО */
 $("image").onchange=()=>{
 const file=$("image").files[0];
 if(!file)return;
@@ -383,48 +579,43 @@ $("videoStatus").textContent=error.message;
 async function waitForAudio(audioId,imagePath,seconds){
 for(let i=0;i<120;i++){
 await wait(5000);
-
 const response=await fetch(SERVER+"/finish",{
 method:"POST",
 headers:{"Content-Type":"application/json"},
-body:JSON.stringify({audio_id:audioId,image_path:imagePath,seconds})
+body:JSON.stringify({
+audio_id:audioId,
+image_path:imagePath,
+seconds:seconds
+})
 });
-
 const data=await response.json().catch(()=>({}));
 
 if(!response.ok)throw new Error(data.error||data.message||"Хатои сохтани овоз");
 if(data.video_id)return data.video_id;
-
 if(data.status==="error"||data.status==="failed"){
 throw new Error(data.error||"Сохтани овоз иҷро нашуд");
 }
-
 $("videoStatus").textContent="Овоз сохта мешавад... ("+(i+1)+"/120)";
 }
-
 throw new Error("Вақти интизорӣ ба охир расид.");
 }
 
 async function waitForVideo(videoId){
 for(let i=0;i<180;i++){
 await wait(5000);
-
 const response=await fetch(SERVER+"/status?id="+encodeURIComponent(videoId));
 const data=await response.json().catch(()=>({}));
 
 if(!response.ok)throw new Error(data.error||"Хатои санҷиши видео");
 
-if((data.status==="complete"||data.status==="completed"||data.status==="success")&&data.video_url){
+if(["complete","completed","success"].includes(data.status)&&data.video_url){
 return data.video_url;
 }
-
 if(data.status==="error"||data.status==="failed"){
 throw new Error(data.error||"Видео сохта нашуд");
 }
-
 $("videoStatus").textContent="Видео сохта мешавад... ("+(i+1)+"/180)";
 }
-
 throw new Error("Вақти интизорӣ ба охир расид.");
 }
 
@@ -454,27 +645,23 @@ const response=await fetch(SERVER+"/start",{
 method:"POST",
 body:form
 });
-
 const data=await response.json().catch(()=>({}));
 if(!response.ok)throw new Error(data.error||data.message||"Хатои оғози видео");
 
 const audioId=data.audio_id||data.id;
 const imagePath=data.image_path;
-
 if(!audioId||!imagePath){
 throw new Error("Маълумоти зарурии сервер гирифта нашуд.");
 }
 
 status.textContent="Овоз сохта мешавад...";
 const videoId=await waitForAudio(audioId,imagePath,seconds);
-
 status.textContent="Видео омода мешавад...";
 const videoUrl=await waitForVideo(videoId);
 
 $("videoPreview").src=videoUrl;
 $("videoPreview").style.display="block";
 $("videoPreview").load();
-
 $("downloadVideo").href=videoUrl;
 $("downloadVideo").style.display="block";
 status.textContent="Видео тайёр шуд!";
@@ -486,6 +673,7 @@ button.disabled=false;
 }
 };
 
+/* ТАҲРИРИ СУРАТ */
 $("photoButton").onclick=async()=>{
 const file=$("editImage").files[0];
 const prompt=$("editPrompt").value.trim();
@@ -507,7 +695,6 @@ const response=await fetch(SERVER+"/edit-photo",{
 method:"POST",
 body:form
 });
-
 const data=await response.json().catch(()=>({}));
 if(!response.ok)throw new Error(data.error||data.message||"Хатои фиристодани сурат");
 
@@ -516,26 +703,21 @@ if(!jobId)throw new Error("Рақами кори таҳрир гирифта н�
 
 let result=null;
 let finished=false;
-
 status.textContent="AI суратро таҳрир мекунад...";
 
 for(let i=0;i<90;i++){
 await wait(5000);
-
 const check=await fetch(SERVER+"/edit-photo-status?id="+encodeURIComponent(jobId));
 result=await check.json().catch(()=>({}));
-
 if(!check.ok)throw new Error(result.error||"Хатои санҷиши ҳолат");
 
 if(["complete","completed","success"].includes(result.status)){
 finished=true;
 break;
 }
-
 if(["error","failed"].includes(result.status)){
 throw new Error(result.error||"Таҳрири сурат иҷро нашуд.");
 }
-
 status.textContent="AI кор карда истодааст... ("+(i+1)+"/90)";
 }
 
@@ -551,10 +733,8 @@ if(!imageUrl)throw new Error("Сурати тайёр аз сервер гири
 
 $("editedPhoto").src=imageUrl;
 $("editedPhoto").style.display="block";
-
 $("photoDownload").href=imageUrl;
 $("photoDownload").style.display="block";
-
 status.textContent="Таҳрири сурат анҷом ёфт!";
 
 }catch(error){
@@ -564,7 +744,9 @@ button.disabled=false;
 }
 };
 
+/* ОҒОЗ */
 loadVoices();
+refreshAccount();
 </script>
 </body>
 </html>
